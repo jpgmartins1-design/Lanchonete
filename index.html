@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lanchonete da Baixinha · Dourados-MS · Faça seu pedido</title>
+<meta name="description" content="Lanches, porções e bebidas da Lanchonete da Baixinha, em Dourados-MS. Escolha, monte o carrinho e envie o pedido.">
+<meta name="theme-color" content="#14110F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#14110F;--surface:#1F1A16;--surface2:#2A231D;--line:#3A3029;--ink:#FFF4E5;--muted:#BBAB9A;--orange:#FF7A1A;--orange-d:#E4620A;--yellow:#FFC531;--on-or:#1A0E05;--ok:#7BE0A1;--err:#FF9C8A;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:130px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.5 Barlow,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+body.com-barra{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+body.trava{overflow:hidden}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;margin:0;line-height:1.05}
+a{color:var(--yellow)}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:58px}
+.marca{display:flex;align-items:center;gap:10px;font:800 1.25rem/1 "Barlow Condensed",sans-serif;text-decoration:none;color:var(--ink)}
+.marca .mini{width:38px;height:38px;border-radius:50%;object-fit:cover;background:var(--surface2);display:grid;place-items:center;border:2px solid var(--orange);overflow:hidden;font-size:1.2rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:14px;border:2px solid var(--orange);background:var(--orange);color:var(--on-or);font:700 1.05rem Barlow,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--orange-d);border-color:var(--orange-d)}
+.btn.ghost{background:transparent;color:var(--yellow);border-color:var(--yellow)}
+.btn.ghost:hover{background:rgba(255,197,49,.12)}
+.btn.sm{min-height:44px;padding:0 14px;font-size:1rem}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.cartbtn{position:relative;min-width:48px;padding:0 14px}
+.badge{position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;border-radius:11px;background:var(--yellow);color:#1A0E05;font:800 .8rem/22px Barlow,sans-serif;text-align:center;padding:0 5px}
+.hero{padding:26px 0 8px;background:radial-gradient(120% 90% at 85% 0%,rgba(255,122,26,.28),transparent 60%)}
+.hero .wrap{display:grid;gap:20px;align-items:center}
+.logo-box{justify-self:center;width:min(58vw,210px);aspect-ratio:1;border-radius:50%;border:5px solid var(--orange);background:var(--surface2);overflow:hidden;display:grid;place-items:center;font-size:4rem;box-shadow:0 0 0 8px rgba(255,197,49,.14)}
+.logo-box img{width:100%;height:100%;object-fit:cover}
+.kicker{margin:0;color:var(--yellow);font-weight:700}
+h1{font-size:clamp(2.6rem,12vw,4.2rem);font-weight:800;margin:4px 0 10px;text-transform:uppercase}
+.lede{margin:0 0 18px;color:var(--muted);font-size:1.1rem;max-width:30em}
+.acoes{display:flex;flex-wrap:wrap;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.chip{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:99px;background:var(--surface);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600}
+.chip:hover{border-color:var(--orange)}
+section{padding:26px 0 6px}
+h2{font-size:2rem;font-weight:800;text-transform:uppercase;color:var(--orange);margin-bottom:4px}
+h2 small{font:600 1rem Barlow,sans-serif;color:var(--muted);text-transform:none;margin-left:6px}
+.sub{margin:0 0 10px;color:var(--muted)}
+.rolo{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 16px 14px;margin:0 -16px}
+.rolo .card{flex:0 0 78%;max-width:300px;scroll-snap-align:start;flex-direction:column}
+.tabs{position:sticky;top:calc(58px + env(safe-area-inset-top,0px));z-index:15;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+.tabs a{flex:none;min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:99px;border:2px solid var(--line);color:var(--ink);text-decoration:none;font:700 1.05rem Barlow,sans-serif;background:var(--surface)}
+.tabs a.on{background:var(--yellow);border-color:var(--yellow);color:#1A0E05}
+.busca{padding:12px 0 0}
+.busca input{width:100%;min-height:50px;padding:0 16px;border-radius:14px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:1.05rem}
+.busca input::placeholder{color:var(--muted)}
+.grade{display:grid;gap:10px;margin-top:10px}
+.card{display:flex;gap:12px;justify-content:space-between;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px}
+.txt{flex:1;min-width:0}
+.card h3{font-size:1.35rem;font-weight:700}
+.num{display:inline-block;margin-right:6px;padding:0 7px;border-radius:6px;background:var(--surface2);color:var(--yellow);font:700 .85rem/1.5 Barlow,sans-serif;vertical-align:2px}
+.desc{margin:4px 0 8px;color:var(--muted);font-size:.95rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.preco{margin:0;font:800 1.3rem "Barlow Condensed",sans-serif;color:var(--yellow)}
+.foto{position:relative;flex:none;width:104px;height:104px;border-radius:12px;background:linear-gradient(135deg,var(--surface2),#3A2616);display:grid;place-items:center;font-size:2.6rem}
+.foto img{width:100%;height:100%;object-fit:cover;border-radius:12px}
+.rolo .foto{width:100%;height:132px}
+.ctl{position:absolute;right:-6px;bottom:-8px}
+.add{width:46px;height:46px;border-radius:50%;border:none;background:var(--orange);color:var(--on-or);font:800 1.7rem/1 Barlow,sans-serif;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.45)}
+.stp{display:inline-flex;align-items:center;background:var(--orange);color:var(--on-or);border-radius:99px;box-shadow:0 3px 10px rgba(0,0,0,.45)}
+.stp button{width:42px;height:44px;border:none;background:none;color:var(--on-or);font:800 1.5rem/1 Barlow,sans-serif;cursor:pointer}
+.stp output{min-width:22px;text-align:center;font-weight:800;font-size:1.05rem}
+.grupo{margin:18px 0 0;font:700 1.35rem "Barlow Condensed",sans-serif;color:var(--yellow)}
+.vazio{padding:24px;text-align:center;color:var(--muted)}
+.info{margin-top:30px;border-top:6px solid var(--orange);padding-top:20px}
+.info dl{margin:12px 0 0}.info dt{font-weight:700;color:var(--yellow);margin-top:12px}.info dd{margin:2px 0 0}
+footer{padding:22px 0;color:var(--muted);font-size:.9rem}
+#barra{position:fixed;left:0;right:0;bottom:0;z-index:25;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(to top,var(--bg) 70%,transparent)}
+#barra[hidden]{display:none}
+#barra button{width:100%;max-width:728px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;min-height:56px;padding:0 18px;border-radius:16px;border:none;background:var(--orange);color:var(--on-or);font:800 1.15rem Barlow,sans-serif;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+#barra .q{display:inline-grid;place-items:center;min-width:28px;height:28px;border-radius:14px;background:var(--on-or);color:var(--yellow);font-size:.95rem;margin-right:10px}
+#sheet{position:fixed;inset:0;z-index:40;display:flex;align-items:flex-end;justify-content:center}
+#sheet[hidden]{display:none}
+.fundo{position:absolute;inset:0;background:rgba(0,0,0,.66)}
+.painel{position:relative;width:min(100%,560px);max-height:94vh;max-height:94dvh;overflow:auto;background:var(--bg);border-radius:22px 22px 0 0;border:1px solid var(--line);border-bottom:none;padding:16px 16px calc(20px + env(safe-area-inset-bottom,0px));animation:sobe .22s ease-out}
+@keyframes sobe{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+.cab{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.cab h2{margin:0;color:var(--ink)}
+.x{width:46px;height:46px;border-radius:50%;border:2px solid var(--line);background:var(--surface);color:var(--ink);font-size:1.3rem;cursor:pointer}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--surface);padding:5px;border-radius:14px;border:1px solid var(--line);margin:6px 0 12px}
+.seg label{display:block}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:10px;font-weight:700;cursor:pointer}
+.seg input:checked+span{background:var(--yellow);color:#1A0E05}
+.seg input:focus-visible+span{outline:3px solid var(--orange)}
+.li{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.li .n{flex:1;min-width:0}.li .n b{display:block;font-weight:700}
+.li .n span{color:var(--muted);font-size:.95rem}
+.li .stp{background:var(--surface2);color:var(--ink)}
+.li .stp button{color:var(--yellow)}
+.rm{background:none;border:none;color:var(--err);font:600 .9rem Barlow,sans-serif;min-height:44px;padding:0 6px;cursor:pointer;text-decoration:underline}
+.tot{margin:14px 0 12px;display:grid;gap:6px}
+.tot div{display:flex;justify-content:space-between}
+.tot .g{font:800 1.6rem "Barlow Condensed",sans-serif;color:var(--yellow);border-top:1px dashed var(--line);padding-top:8px;margin-top:4px}
+.painel .btn{width:100%}
+form{display:grid;gap:12px}
+label.f{display:grid;gap:5px;font-weight:600}
+.f input,.f textarea,.f select{width:100%;min-height:50px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:1.02rem}
+.f textarea{min-height:76px;resize:vertical}
+.f small{font-weight:400;color:var(--muted)}
+fieldset{border:none;margin:0;padding:0;display:grid;gap:8px}
+legend{font-weight:600;margin-bottom:6px}
+.radios{display:flex;flex-wrap:wrap;gap:8px}
+.radios label{position:relative}
+.radios input{position:absolute;opacity:0}
+.radios span{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:99px;border:2px solid var(--line);background:var(--surface);font-weight:700;cursor:pointer}
+.radios input:checked+span{background:var(--yellow);border-color:var(--yellow);color:#1A0E05}
+.radios input:focus-visible+span{outline:3px solid var(--orange)}
+.aviso{margin:0;padding:10px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--line);color:var(--muted);font-size:.93rem}
+.err{margin:0;color:var(--err);font-weight:700;min-height:1.2em}
+.link{background:none;border:none;color:var(--yellow);font:700 1rem Barlow,sans-serif;text-decoration:underline;cursor:pointer;min-height:44px;padding:0}
+.ok{color:var(--ok);font-weight:700;font-size:1.2rem}.nums2{display:grid;gap:8px}
+@media (min-width:760px){.grade{grid-template-columns:1fr 1fr}.hero .wrap{grid-template-columns:1.3fr .7fr}.logo-box{width:240px}.rolo{flex-wrap:wrap;overflow:visible;margin:0;padding:6px 0}.rolo .card{flex:1 1 30%}#sheet{align-items:center}.painel{border-radius:22px;border-bottom:1px solid var(--line)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.painel{animation:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="marca" href="#topo"><span class="mini"><img src="logo.png" alt="" width="38" height="38" onerror="this.parentNode.textContent='🍔'"></span>Lanchonete da Baixinha</a>
+<button class="btn cartbtn" id="abrir" type="button" aria-label="Abrir carrinho">🛒<span class="badge" id="badge" hidden>0</span></button>
+</div></header>
+
+<main id="topo">
+<div class="hero"><div class="wrap">
+<div>
+<p class="kicker">Dourados · MS</p>
+<h1>Lanchonete da Baixinha</h1>
+<p class="lede">Lanches, porções e bebidas. Escolha, monte o carrinho e envie o pedido.</p>
+<div class="acoes">
+<a class="btn" href="#cardapio">Ver cardápio</a>
+<button class="btn ghost" type="button" id="fazer">Fazer pedido</button>
+</div>
+<div class="chips">
+<a class="chip" id="mapa" href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Abruzzo+1280+Dourados+MS" target="_blank" rel="noopener">📍 Como chegar</a>
+<a class="chip" href="https://wa.me/5567999131313?text=Ol%C3%A1!%20Quero%20fazer%20um%20pedido." target="_blank" rel="noopener">💬 WhatsApp</a>
+<a class="chip" href="https://www.instagram.com/lanchonete_da_baixinha06/" target="_blank" rel="noopener">📷 Instagram</a>
+</div>
+</div>
+<div class="logo-box"><img src="logo.png" alt="Logotipo da Lanchonete da Baixinha" onerror="this.parentNode.textContent='🍔'"></div>
+</div></div>
+
+<section id="sugestoes" hidden><div class="wrap">
+<h2>Sugestões</h2><p class="sub">Alguns itens do cardápio pra começar.</p>
+<div class="rolo" id="rolo"></div>
+</div></section>
+
+<section id="cardapio" style="padding-bottom:0"><div class="wrap">
+<h2>Cardápio</h2>
+<div class="busca"><input id="q" type="search" placeholder="Buscar lanche, porção ou bebida" aria-label="Buscar no cardápio" autocomplete="off"></div>
+</div></section>
+<nav class="tabs" aria-label="Categorias"><div class="wrap" id="tabsBox"></div></nav>
+<div class="wrap" id="menu" aria-live="polite"></div>
+
+<section class="wrap info" id="onde" style="padding-bottom:0">
+<h2>Onde estamos</h2>
+<dl>
+<dt>Endereço</dt><dd>Rua Abruzzo, 1280, atrás do Roma 1 e 3<br>Dourados-MS</dd>
+<dt>Pedidos pelo WhatsApp</dt>
+<dd><a href="https://wa.me/5567999131313" target="_blank" rel="noopener">(67) 99913-1313</a> · <a href="https://wa.me/5567999961750" target="_blank" rel="noopener">(67) 99996-1750</a></dd>
+<dt>Instagram</dt><dd><a href="https://www.instagram.com/lanchonete_da_baixinha06/" target="_blank" rel="noopener">@lanchonete_da_baixinha06</a></dd>
+</dl>
+<footer>Preços sujeitos a alteração. Confirme o pedido pelo WhatsApp.</footer>
+</section>
+</main>
+
+<div id="barra" hidden><button type="button" id="barraBtn"><span><span class="q" id="barraQ">0</span>Ver carrinho</span><span id="barraT">R$ 0,00</span></button></div>
+
+<div id="sheet" hidden>
+<div class="fundo" id="fundo"></div>
+<div class="painel" role="dialog" aria-modal="true" aria-labelledby="tCart" tabindex="-1" id="painel">
+
+<div id="p1">
+<div class="cab"><h2 id="tCart">Seu carrinho</h2><button class="x" type="button" id="fechar1" aria-label="Fechar carrinho">✕</button></div>
+<div class="seg" role="radiogroup" aria-label="Tipo de recebimento">
+<label><input type="radio" name="tipo" value="entrega" checked><span>Entrega</span></label>
+<label><input type="radio" name="tipo" value="retirada"><span>Retirada</span></label>
+</div>
+<div id="lista"></div>
+<div class="tot" id="tot"></div>
+<button class="btn" type="button" id="continuar">Continuar</button>
+<p style="text-align:center;margin:8px 0 0"><button class="link" type="button" id="limpar">Esvaziar carrinho</button></p>
+</div>
+
+<div id="p2" hidden>
+<div class="cab"><h2>Seus dados</h2><button class="x" type="button" id="fechar2" aria-label="Fechar">✕</button></div>
+<form id="form" novalidate>
+<label class="f">Nome<input id="nome" autocomplete="name" required></label>
+<label class="f">Telefone / WhatsApp<input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(67) 99999-9999" required></label>
+<label class="f" id="endBox">Endereço completo<textarea id="end" placeholder="Rua, número, bairro e ponto de referência"></textarea></label>
+<fieldset><legend>Forma de pagamento</legend>
+<div class="radios">
+<label><input type="radio" name="pag" value="Pix"><span>Pix</span></label>
+<label><input type="radio" name="pag" value="Cartão"><span>Cartão</span></label>
+<label><input type="radio" name="pag" value="Dinheiro"><span>Dinheiro</span></label>
+</div></fieldset>
+<label class="f" id="trocoBox" hidden>Troco para quanto? <small>(opcional)</small><input id="troco" inputmode="decimal" placeholder="Ex.: 100"></label>
+<label class="f">Observações <small>(opcional)</small><textarea id="obs" placeholder="Ex.: sem cebola, sabor do suco"></textarea></label>
+<div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true"><label>Não preencha<input id="website" tabindex="-1" autocomplete="off"></label></div>
+<p class="aviso">O pagamento não é feito pelo site. A forma escolhida fica registrada no seu pedido.</p>
+<div class="tot" id="tot2"></div>
+<p class="err" id="erro" role="alert"></p>
+<button class="btn" type="submit" id="enviarBtn">Enviar pedido</button>
+<button class="link" type="button" id="voltar">Voltar ao carrinho</button>
+</form>
+</div>
+
+<div id="p3" hidden>
+<div class="cab"><h2>Pedido enviado</h2><button class="x" type="button" id="fechar3" aria-label="Fechar">✕</button></div>
+<p class="ok" id="okNum"></p>
+<p id="okTot"></p>
+<p>A lanchonete recebeu o seu pedido. Se quiser, avise também pelo WhatsApp:</p>
+<div class="nums2"><a class="btn" id="z1" href="#" target="_blank" rel="noopener">(67) 99913-1313</a><a class="btn ghost" id="z2" href="#" target="_blank" rel="noopener">(67) 99996-1750</a></div>
+<p style="margin-top:14px"><button class="btn ghost" type="button" id="novo">Fazer outro pedido</button></p>
+</div>
+
+</div>
+</div>
+
+<script>
+(function(){
+"use strict";
+var SB_URL="https://nvavrufyauhqoynblihv.supabase.co";
+var SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im52YXZydWZ5YXVocW95bmJsaWh2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg2MDMyMTcsImV4cCI6MjExNDE3OTIxN30.XLuA3fMSecssFJlSyYjcFvdSQNqSpGJ67NFlcQQI_YM";
+var TAXA=1000;
+var ZAPS=[{n:"5567999131313",t:"(67) 99913-1313"},{n:"5567999961750",t:"(67) 99996-1750"}];
+var SUG=["X Tudo com Filé","La Chapa com Filé Mignon","X Bacon Especial","X Duplo"];
+var KEY="lb_estado_v2";
+var S={cart:{},tipo:"entrega",nome:"",tel:"",end:"",pag:"",troco:"",obs:""};
+var PRODUTOS=[],CATS=[],porId={},ULT=null;
+function $(id){return document.getElementById(id)}
+function brl(c){return "R$ "+Math.floor(c/100)+","+("0"+(c%100)).slice(-2)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function norm(s){return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
+function salvar(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function carregar(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);for(var k in S){if(o[k]!==undefined)S[k]=o[k]}}}catch(e){}}
+function api(p){return fetch(SB_URL+"/rest/v1/"+p,{headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,Accept:"application/json"}}).then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json()})}
+function grupoDe(p){if(p.catNome!=="Bebidas")return "";var n=norm(p.nome);if(n.indexOf("suco prats")===0)return "Suco Prats";if(n.indexOf("suco")===0)return "Sucos";return "Refrigerantes"}
+function emoji(p){return p.grupo==="Sucos"||p.grupo==="Suco Prats"?"🧃":({Lanches:"🍔","Porções":"🍟",Bebidas:"🥤"}[p.catNome]||"🍽️")}
+function calc(){var sub=0,n=0;for(var id in S.cart){var p=porId[id];if(!p)continue;sub+=S.cart[id]*p.preco;n+=S.cart[id]}
+ var taxa=(S.tipo==="entrega"&&n>0)?TAXA:0;return{sub:sub,n:n,taxa:taxa,total:sub+taxa}}
+function fotoHtml(p){return p.foto?'<img src="'+esc(p.foto)+'" alt="'+esc(p.nome)+'" loading="lazy" onerror="this.parentNode.firstChild.remove()">':emoji(p)}
+function ctl(id){var q=S.cart[id]||0,p=porId[id];
+ if(!q)return '<button class="add" type="button" data-a="inc" data-id="'+id+'" aria-label="Adicionar '+esc(p.nome)+'">+</button>';
+ return '<div class="stp"><button type="button" data-a="dec" data-id="'+id+'" aria-label="Tirar uma unidade de '+esc(p.nome)+'">−</button><output aria-label="Quantidade">'+q+'</output><button type="button" data-a="inc" data-id="'+id+'" aria-label="Adicionar mais uma unidade de '+esc(p.nome)+'">+</button></div>'}
+function card(p){
+ return '<article class="card"><div class="txt"><h3>'+esc(p.nome)+'</h3>'+(p.desc?'<p class="desc">'+esc(p.desc)+'</p>':'')+'<p class="preco">'+brl(p.preco)+'</p></div><div class="foto">'+fotoHtml(p)+'<div class="ctl" data-id="'+p.id+'">'+ctl(p.id)+'</div></div></article>'}
+function montarTabs(){$("tabsBox").innerHTML=CATS.map(function(c,i){return '<a href="#c'+i+'" data-t="c'+i+'"'+(i===0?' class="on"':'')+'>'+esc(c.nome)+'</a>'}).join("")}
+function montarMenu(){
+ var q=norm($("q").value.trim()),h="";
+ if(q.length>=2){var achou=PRODUTOS.filter(function(p){return norm(p.nome+" "+p.desc).indexOf(q)>-1});
+  $("menu").innerHTML=achou.length?'<div class="grade">'+achou.map(card).join("")+'</div>':'<p class="vazio">Nada encontrado para “'+esc($("q").value.trim())+'”. Tente outra palavra.</p>';return}
+ CATS.forEach(function(c,i){
+  var its=PRODUTOS.filter(function(p){return p.cat===c.id});if(!its.length)return;
+  h+='<section id="c'+i+'"><h2>'+esc(c.nome)+'</h2>';
+  var gs=[];its.forEach(function(p){if(p.grupo&&gs.indexOf(p.grupo)<0)gs.push(p.grupo)});
+  if(gs.length){gs.forEach(function(g){h+='<h3 class="grupo">'+esc(g)+'</h3><div class="grade">'+its.filter(function(p){return p.grupo===g}).map(card).join("")+'</div>'})}
+  else h+='<div class="grade">'+its.map(card).join("")+'</div>';
+  h+='</section>'});
+ $("menu").innerHTML=h||'<p class="vazio">O cardápio está vazio no momento.</p>';espiar()}
+function montarSug(){var l=SUG.map(function(n){return PRODUTOS.filter(function(p){return p.nome===n})[0]}).filter(Boolean);
+ $("sugestoes").hidden=!l.length;$("rolo").innerHTML=l.map(card).join("")}
+function atualizarCtl(){var els=document.querySelectorAll(".ctl");for(var i=0;i<els.length;i++)els[i].innerHTML=ctl(els[i].dataset.id)}
+function totaisHtml(c){return '<div><span>Subtotal</span><span>'+brl(c.sub)+'</span></div>'+
+ (S.tipo==="entrega"?'<div><span>Taxa de entrega</span><span>'+brl(c.taxa)+'</span></div>':'<div><span>Retirada no local</span><span>sem taxa</span></div>')+
+ '<div class="g"><span>Total</span><span>'+brl(c.total)+'</span></div>'}
+function listaHtml(){var h="";for(var id in S.cart){var p=porId[id],q=S.cart[id];if(!p)continue;
+ h+='<div class="li"><div class="n"><b>'+esc(p.nome)+'</b><span>'+brl(p.preco)+' cada · '+brl(p.preco*q)+'</span></div>'+
+ '<div class="stp"><button type="button" data-a="dec" data-id="'+id+'" aria-label="Tirar uma unidade de '+esc(p.nome)+'">−</button><output>'+q+'</output><button type="button" data-a="inc" data-id="'+id+'" aria-label="Adicionar mais uma unidade de '+esc(p.nome)+'">+</button></div>'+
+ '<button class="rm" type="button" data-a="rm" data-id="'+id+'" aria-label="Remover '+esc(p.nome)+' do carrinho">Remover</button></div>'}
+ return h}
+function pintar(){
+ var c=calc();
+ $("badge").textContent=c.n;$("badge").hidden=!c.n;
+ $("barra").hidden=!c.n||!$("sheet").hidden;document.body.classList.toggle("com-barra",c.n>0);
+ $("barraQ").textContent=c.n;$("barraT").textContent=brl(c.sub);
+ atualizarCtl();
+ if(!c.n){$("lista").innerHTML='<p class="vazio">Seu carrinho está vazio.<br>Escolha produtos no cardápio.</p>';$("tot").innerHTML="";$("continuar").disabled=true;$("limpar").hidden=true}
+ else{$("lista").innerHTML=listaHtml();$("tot").innerHTML=totaisHtml(c);$("continuar").disabled=false;$("limpar").hidden=false}
+ $("tot2").innerHTML=totaisHtml(c);
+ document.querySelector('input[name=tipo][value='+S.tipo+']').checked=true;
+ $("endBox").hidden=S.tipo!=="entrega";
+ salvar()}
+function mudar(id,d){if(!porId[id])return;var q=(S.cart[id]||0)+d;if(q<=0)delete S.cart[id];else S.cart[id]=Math.min(20,q);pintar()}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-a]");if(!b)return;var id=b.dataset.id,a=b.dataset.a;
+ if(a==="inc")mudar(id,1);else if(a==="dec")mudar(id,-1);else if(a==="rm"){delete S.cart[id];pintar()}});
+function painel(n){["p1","p2","p3"].forEach(function(x){$(x).hidden=(x!=="p"+n)});$("painel").scrollTop=0}
+function abrir(){if(!$("sheet").hidden)return;$("sheet").hidden=false;document.body.classList.add("trava");$("barra").hidden=true;painel(1);pintar();$("painel").focus()}
+function fechar(){$("sheet").hidden=true;document.body.classList.remove("trava");pintar();$("abrir").focus()}
+["abrir","barraBtn"].forEach(function(i){$(i).addEventListener("click",abrir)});
+["fechar1","fechar2","fechar3","fundo"].forEach(function(i){$(i).addEventListener("click",fechar)});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("sheet").hidden)fechar()});
+$("fazer").addEventListener("click",function(){if(calc().n)abrir();else $("cardapio").scrollIntoView()});
+Array.prototype.forEach.call(document.querySelectorAll("input[name=tipo]"),function(r){r.addEventListener("change",function(){S.tipo=r.value;pintar()})});
+$("limpar").addEventListener("click",function(){S.cart={};pintar()});
+$("continuar").addEventListener("click",function(){if(!calc().n)return;$("nome").value=S.nome;$("tel").value=S.tel;$("end").value=S.end;$("obs").value=S.obs;$("troco").value=S.troco;
+ Array.prototype.forEach.call(document.querySelectorAll("input[name=pag]"),function(r){r.checked=(r.value===S.pag)});
+ $("trocoBox").hidden=S.pag!=="Dinheiro";$("erro").textContent="";painel(2)});
+$("voltar").addEventListener("click",function(){painel(1)});
+Array.prototype.forEach.call(document.querySelectorAll("input[name=pag]"),function(r){r.addEventListener("change",function(){S.pag=r.value;$("trocoBox").hidden=r.value!=="Dinheiro";salvar()})});
+["nome","tel","end","obs","troco"].forEach(function(k){$(k).addEventListener("input",function(){S[k]=$(k).value;salvar()})});
+function mensagem(itens,tot,numero){
+ var L=["*Pedido nº "+numero+" - Lanchonete da Baixinha*","","*Itens*"];
+ itens.forEach(function(i){L.push(i.q+"x "+i.n+" - "+brl(i.q*i.p))});
+ L.push("","*Total: "+brl(tot)+"*","*Cliente:* "+ULT.nome,"*Recebimento:* "+(ULT.tipo==="entrega"?"Entrega":"Retirada"));
+ return L.join("\n")}
+function erro(m){$("erro").textContent=m;var b=$("enviarBtn");b.disabled=false;b.textContent="Enviar pedido"}
+$("form").addEventListener("submit",function(e){e.preventDefault();
+ S.nome=$("nome").value;S.tel=$("tel").value;S.end=$("end").value;S.obs=$("obs").value;S.troco=$("troco").value;
+ var er="",dig=S.tel.replace(/\D/g,"");
+ if(!calc().n)er="O carrinho está vazio.";
+ else if(S.nome.trim().length<2)er="Escreva seu nome.";
+ else if(dig.length<10||dig.length>13)er="Escreva o telefone com DDD. Exemplo: (67) 99999-9999.";
+ else if(S.tipo==="entrega"&&S.end.trim().length<8)er="Escreva o endereço completo para a entrega.";
+ else if(!S.pag)er="Escolha a forma de pagamento.";
+ $("erro").textContent=er;if(er)return;
+ salvar();
+ var b=$("enviarBtn");b.disabled=true;b.textContent="Enviando…";
+ var notas=S.obs.trim();
+ if(S.pag==="Dinheiro"&&S.troco.trim())notas=(notas?notas+" | ":"")+"Troco para R$ "+S.troco.trim().replace(/^R\$\s*/i,"");
+ var itens=[],snap=[];
+ for(var id in S.cart){if(porId[id]){itens.push({product_id:id,quantity:S.cart[id]});snap.push({n:porId[id].nome,q:S.cart[id],p:porId[id].preco})}}
+ ULT={nome:S.nome.trim(),tipo:S.tipo,snap:snap};
+ var body={customer_name:S.nome.trim(),customer_phone:S.tel.trim(),fulfillment_type:S.tipo==="entrega"?"delivery":"pickup",
+  delivery_address:S.tipo==="entrega"?S.end.trim():"",customer_notes:notas,payment_method:{"Pix":"pix","Cartão":"card","Dinheiro":"cash"}[S.pag],items:itens,website:$("website").value};
+ fetch(SB_URL+"/functions/v1/create-order",{method:"POST",headers:{"Content-Type":"application/json",apikey:SB_KEY,Authorization:"Bearer "+SB_KEY},body:JSON.stringify(body)})
+ .then(function(r){return r.json().catch(function(){return {}}).then(function(j){return {ok:r.ok,j:j}})})
+ .then(function(x){
+  if(!(x.ok&&x.j&&x.j.ok)){erro((x.j&&x.j.error)||"Não foi possível enviar o pedido. Tente de novo.");return}
+  var totc=Math.round(Number(x.j.total)*100);
+  $("okNum").textContent="Pedido nº "+x.j.order_number+" recebido!";
+  $("okTot").textContent="Total: "+brl(totc)+(S.tipo==="entrega"?" (com taxa de entrega)":"");
+  var m=encodeURIComponent(mensagem(snap,totc,x.j.order_number));
+  $("z1").href="https://wa.me/"+ZAPS[0].n+"?text="+m;$("z2").href="https://wa.me/"+ZAPS[1].n+"?text="+m;
+  S.cart={};S.obs="";S.troco="";salvar();pintar();painel(3);var bb=$("enviarBtn");bb.disabled=false;bb.textContent="Enviar pedido"})
+ .catch(function(){erro("Sem conexão. Verifique a internet e tente de novo, ou peça pelo WhatsApp.")})});
+$("novo").addEventListener("click",function(){fechar();$("cardapio").scrollIntoView()});
+$("q").addEventListener("input",montarMenu);
+function espiar(){if(!("IntersectionObserver" in window))return;
+ var links=document.querySelectorAll(".tabs a");
+ var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){Array.prototype.forEach.call(links,function(a){a.classList.toggle("on",a.dataset.t===en.target.id)})}})},{rootMargin:"-30% 0px -60% 0px"});
+ CATS.forEach(function(c,i){var s=$("c"+i);if(s)io.observe(s)})}
+function carregarCardapio(){
+ $("menu").innerHTML='<p class="vazio">Carregando cardápio…</p>';
+ return Promise.all([api("categories?select=id,name,sort_order&order=sort_order.asc"),api("products?select=id,category_id,name,description,price,image_url,sort_order&order=sort_order.asc")]).then(function(r){
+  CATS=r[0].map(function(c){return{id:c.id,nome:c.name}});
+  var nomes={};CATS.forEach(function(c){nomes[c.id]=c.nome});
+  PRODUTOS=r[1].filter(function(p){return nomes[p.category_id]}).map(function(p){var o={id:p.id,nome:p.name,desc:p.description||"",preco:Math.round(Number(p.price)*100),cat:p.category_id,catNome:nomes[p.category_id],foto:p.image_url||""};o.grupo=grupoDe(o);return o});
+  porId={};PRODUTOS.forEach(function(p){porId[p.id]=p});
+  var c2={};for(var id in S.cart){if(porId[id]&&S.cart[id]>0)c2[id]=Math.min(20,S.cart[id]|0)}S.cart=c2;
+  montarTabs();montarSug();montarMenu();pintar()
+ }).catch(function(){
+  $("menu").innerHTML='<div class="vazio">Não foi possível carregar o cardápio agora.<br><br><button class="btn" type="button" id="tentar">Tentar de novo</button><p>Ou chame a lanchonete no WhatsApp: <a href="https://wa.me/5567999131313" target="_blank" rel="noopener">(67) 99913-1313</a></p></div>';
+  $("tentar").addEventListener("click",carregarCardapio)})}
+carregar();pintar();carregarCardapio();
+})();
+</script>
+</body>
+</html>
